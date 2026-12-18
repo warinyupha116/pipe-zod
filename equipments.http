@@ -1,0 +1,260 @@
+@host = http://localhost:3000/v1/equipments
+
+### List all equipment
+GET {{host}}
+
+### List equipment by category
+GET {{host}}?category=camera&page=1&limit=3
+
+### Second page
+GET {{host}}?page=2&limit=2
+
+### Search equipment
+GET {{host}}/search?q=camera
+
+### Get one equipment
+GET {{host}}/1
+
+### Create equipment
+POST {{host}}
+Content-Type: application/json
+
+{
+  "name": "Sony A7 IV Camera",
+  "category": "camera",
+  "status": "available",
+  "pricePerDay": 500,
+  "year": 2567
+}
+
+### Update equipment
+PATCH {{host}}/1
+Content-Type: application/json
+
+{
+  "pricePerDay": 550
+}
+
+### Delete equipment
+DELETE {{host}}/4
+
+### Invalid: name is missing
+POST {{host}}
+Content-Type: application/json
+
+{
+  "category": "camera",
+  "status": "available",
+  "pricePerDay": 500,
+  "year": 2567
+}
+
+### Invalid: name is empty after trimming
+POST {{host}}
+Content-Type: application/json
+
+{
+  "name": " ",
+  "category": "camera",
+  "status": "available",
+  "pricePerDay": 500,
+  "year": 2567
+}
+
+### Invalid: name is longer than 120 characters
+POST {{host}}
+Content-Type: application/json
+
+{
+  "name": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  "category": "camera",
+  "status": "available",
+  "pricePerDay": 500,
+  "year": 2567
+}
+
+### Invalid: category is not supported
+POST {{host}}
+Content-Type: application/json
+
+{
+  "name": "Sensor Kit",
+  "category": "sensor",
+  "status": "available",
+  "pricePerDay": 250,
+  "year": 2567
+}
+
+### Invalid: status is not supported
+POST {{host}}
+Content-Type: application/json
+
+{
+  "name": "Test Equipment",
+  "category": "other",
+  "status": "broken",
+  "pricePerDay": 100,
+  "year": 2567
+}
+
+### Invalid: price is not an integer
+POST {{host}}
+Content-Type: application/json
+
+{
+  "name": "Test Equipment",
+  "category": "laptop",
+  "status": "available",
+  "pricePerDay": 100.5,
+  "year": 2567
+}
+
+### Invalid: price is below 0
+POST {{host}}
+Content-Type: application/json
+
+{
+  "name": "Test Equipment",
+  "category": "laptop",
+  "status": "available",
+  "pricePerDay": -1,
+  "year": 2567
+}
+
+### Invalid: price is above 5000
+POST {{host}}
+Content-Type: application/json
+
+{
+  "name": "Test Equipment",
+  "category": "laptop",
+  "status": "available",
+  "pricePerDay": 5001,
+  "year": 2567
+}
+
+### Invalid: year is below 2550
+POST {{host}}
+Content-Type: application/json
+
+{
+  "name": "Old Equipment",
+  "category": "other",
+  "status": "available",
+  "pricePerDay": 100,
+  "year": 2549
+}
+
+### Invalid: year is above 2569
+POST {{host}}
+Content-Type: application/json
+
+{
+  "name": "Future Equipment",
+  "category": "other",
+  "status": "available",
+  "pricePerDay": 100,
+  "year": 2570
+}
+
+### Invalid: repair equipment must have pricePerDay 0
+POST {{host}}
+Content-Type: application/json
+
+{
+  "name": "Camera in Repair",
+  "category": "camera",
+  "status": "repair",
+  "pricePerDay": 500,
+  "year": 2567
+}
+
+### Valid repair equipment
+POST {{host}}
+Content-Type: application/json
+
+{
+  "name": "Camera in Repair",
+  "category": "camera",
+  "status": "repair",
+  "pricePerDay": 0,
+  "year": 2567
+}
+
+### ไม่ถูกต้อง สร้างอุปกรณ์ซ้ำ 
+POST {{host}}
+Content-Type: application/json
+
+{
+  "id": 99,
+  "name": "Camera with Extra ID",
+  "category": "camera",
+  "status": "available",
+  "pricePerDay": 300,
+  "year": 2567,
+  "isVerified": true
+}
+
+### Invalid: empty PATCH body
+PATCH {{host}}/1
+Content-Type: application/json
+
+{}
+
+### Invalid: PATCH may not set id
+PATCH {{host}}/1
+Content-Type: application/json
+
+{
+  "id": 99
+}
+
+### Invalid: unknown PATCH field
+PATCH {{host}}/1
+Content-Type: application/json
+
+{
+  "isVerified": true
+}
+
+### Invalid: PATCH status repair with non-zero price
+PATCH {{host}}/1
+Content-Type: application/json
+
+{
+  "status": "repair",
+  "pricePerDay": 500
+  
+}
+
+### Invalid: PATCH existing repair equipment to non-zero price
+PATCH {{host}}/4
+Content-Type: application/json
+
+{
+  "pricePerDay": 500
+}
+
+### Invalid: query category
+GET {{host}}?category=unknown
+
+### Invalid: page must be at least 1
+GET {{host}}?page=0
+
+### Invalid: limit must be at least 1
+GET {{host}}?limit=0
+
+### Invalid: limit cannot exceed 50
+GET {{host}}?limit=51
+
+### Invalid: search query is empty
+GET {{host}}/search?q=
+
+### Invalid: search query is missing
+GET {{host}}/search
+
+### Invalid: route id is not an integer
+GET {{host}}/abc
+
+### Invalid: route id does not exist
+GET {{host}}/99

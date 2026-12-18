@@ -75,3 +75,11 @@ GET {{host}}/books/search
 
 ### Invalid: category must be supported
 GET {{host}}/books?category=unknown
+ 
+
+###
+POST {{host}}/books
+Content-Type: application/json
+{
+  
+}

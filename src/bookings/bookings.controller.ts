@@ -14,14 +14,18 @@ import {
 import { BookingsService } from './bookings.service.js';
 import {
   CreateBookingSchema,
+  type CreateBookingDto,
+} from './dto/create-booking.dto.js';
+import {
   QueryBookingsSchema,
   SearchBookingsSchema,
-  UpdateBookingSchema,
-  type CreateBookingDto,
   type QueryBookingsDto,
   type SearchBookingsDto,
+} from './dto/query-booking.dto.js';
+import {
+  UpdateBookingSchema,
   type UpdateBookingDto,
-} from './schemas/booking.schema.js';
+} from './dto/update-booking.dto.js';
 import { ZodValidationPipe } from '../common/pipes/zod-validation.pipe.js';
 
 @Controller('v1/bookings')

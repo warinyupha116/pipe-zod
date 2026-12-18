@@ -61,7 +61,7 @@ $ npm run test:cov
 
 ข้อมูลการจองถูกเก็บใน MySQL ผ่าน Prisma แทนการเก็บไว้ในหน่วยความจำ
 
-1. สร้างฐานข้อมูล MySQL ชื่อ `books_api` แล้วกำหนด URL ใน `.env`:
+1. คัดลอก `.env.example` เป็น `.env` แล้วกำหนด URL ของฐานข้อมูล MySQL ชื่อ `books_api`:
 
    ```env
    DATABASE_URL="mysql://USER:PASSWORD@localhost:3306/books_api"

@@ -1,26 +1,29 @@
 import {
-  Body,
   Controller,
-  Delete,
   Get,
-  HttpCode,
-  Param,
-  ParseIntPipe,
-  Patch,
   Post,
+  Patch,
+  Delete,
+  Param,
   Query,
+  Body,
+  ParseIntPipe,
+  HttpCode,
 } from '@nestjs/common';
-import { ZodValidationPipe } from '../common/pipes/zod-validation.pipe.js';
+
 import { BooksService } from './books.service.js';
+
+import { ZodValidationPipe } from '../common/pipes/zod-validation.pipe.js';
+
 import {
   CreateBookSchema,
+  UpdateBookSchema,
   QueryBooksSchema,
   SearchBooksSchema,
-  UpdateBookSchema,
   type CreateBookDto,
+  type UpdateBookDto,
   type QueryBooksDto,
   type SearchBooksDto,
-  type UpdateBookDto,
 } from './schemas/book.schema.js';
 
 @Controller({ path: 'books', version: '1' })
@@ -36,8 +39,7 @@ export class BooksController {
 
   @Get('search')
   search(
-    @Query(new ZodValidationPipe(SearchBooksSchema))
-    query: SearchBooksDto,
+    @Query(new ZodValidationPipe(SearchBooksSchema)) query: SearchBooksDto,
   ) {
     return { data: this.booksService.search(query.q) };
   }
@@ -55,6 +57,7 @@ export class BooksController {
   @Patch(':id')
   update(
     @Param('id', ParseIntPipe) id: number,
+
     @Body(new ZodValidationPipe(UpdateBookSchema)) dto: UpdateBookDto,
   ) {
     return this.booksService.update(id, dto);

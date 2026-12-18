@@ -1,9 +1,16 @@
-import { EquipmentStatus, EquipmentType } from './dto/create-equipment.dto.js';
+export type EquipmentCategory =
+  | 'camera'
+  | 'audio'
+  | 'lighting'
+  | 'laptop'
+  | 'other';
+
+export type EquipmentStatus = 'available' | 'borrowed' | 'repair';
 
 export interface Equipment {
   id: number;
   name: string;
-  type: EquipmentType;
+  category: EquipmentCategory;
   status: EquipmentStatus;
   pricePerDay: number;
   year: number;
@@ -13,7 +20,7 @@ export const INITIAL_EQUIPMENTS: Equipment[] = [
   {
     id: 1,
     name: 'Canon EOS R6 Camera',
-    type: 'camera',
+    category: 'camera',
     status: 'available',
     pricePerDay: 450,
     year: 2567,
@@ -21,7 +28,7 @@ export const INITIAL_EQUIPMENTS: Equipment[] = [
   {
     id: 2,
     name: 'MacBook Pro 14 M3',
-    type: 'laptop',
+    category: 'laptop',
     status: 'borrowed',
     pricePerDay: 600,
     year: 2568,
@@ -29,7 +36,7 @@ export const INITIAL_EQUIPMENTS: Equipment[] = [
   {
     id: 3,
     name: 'LiDAR Depth Sensor Kit',
-    type: 'sensor',
+    category: 'other',
     status: 'available',
     pricePerDay: 250,
     year: 2566,
@@ -37,9 +44,9 @@ export const INITIAL_EQUIPMENTS: Equipment[] = [
   {
     id: 4,
     name: 'Epson 4K Lab Projector',
-    type: 'projector',
+    category: 'lighting',
     status: 'repair',
-    pricePerDay: 500,
+    pricePerDay: 0,
     year: 2565,
   },
 ];

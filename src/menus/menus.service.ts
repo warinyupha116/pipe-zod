@@ -11,8 +11,9 @@ export class MenusService {
     this.menus.reduce((max, item) => Math.max(max, item.id), 0) + 1;
 
   findAll(query: QueryMenuDto): Menu[] {
-    const shopFilter = query.shop?.trim().toLowerCase();
+    const shopFilter = query.shop?.trim().toLowerCase(); 
 
+    
     return this.menus.filter((item) => {
       const matchShop = shopFilter
         ? item.shop.toLowerCase().includes(shopFilter)

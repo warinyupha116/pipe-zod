@@ -105,13 +105,16 @@ const bookings = [
 ];
 
 try {
-  for (const booking of bookings) {
-    await prisma.booking.upsert({
-      where: { id: booking.id },
-      update: booking,
-      create: booking,
-    });
-  }
+  await prisma.$transaction(
+    bookings.map((booking) =>
+      prisma.booking.upsert({
+        where: { id: booking.id },
+        update: {},
+        create: booking,
+      }),
+    ),
+  );
+  console.log('ข้อมูลตั้งต้นพร้อมแล้ว', bookings.length, 'รายการ');
 } finally {
   await prisma.$disconnect();
 }

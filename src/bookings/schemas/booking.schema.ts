@@ -1,12 +1,32 @@
 import { z } from 'zod';
 
+// 1. Enum สำหรับห้องประชุม
+export const BookingRoomEnum = z.enum(['R301', 'R302', 'R401', 'R402']);
+
+// 2. ตัวช่วยตรวจวันที่รูปแบบ YYYY-MM-DD และเช็กว่ามีอยู่จริงตามปฏิทิน
+const dateYmdSchema = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, 'รูปแบบวันที่ต้องเป็น YYYY-MM-DD')
+  .refine((value) => {
+    const [yearStr, monthStr, dayStr] = value.split('-');
+    const year = Number(yearStr);
+    const month = Number(monthStr);
+    const day = Number(dayStr);
+
+    const dateObj = new Date(Date.UTC(year, month - 1, day));
+    return (
+      dateObj.getUTCFullYear() === year &&
+      dateObj.getUTCMonth() === month - 1 &&
+      dateObj.getUTCDate() === day
+    );
+  }, 'วันที่ไม่มีอยู่จริงตามปฏิทิน');
+
+// 3. Schema สำหรับข้อมูลการจองห้องประชุม (Body)
 const BookingFieldsSchema = z.strictObject({
-  room: z.string().trim().min(1).max(20),
+  room: BookingRoomEnum,
   bookingCode: z.string().trim().min(1).max(20),
   bookedBy: z.string().trim().min(1).max(100),
-  date: z.iso.date({
-    error: 'date must be in YYYY-MM-DD format',
-  }),
+  date: dateYmdSchema,
   startHour: z.coerce.number().int().min(8).max(20),
   hours: z.coerce.number().int().min(1).max(4),
 });
@@ -45,9 +65,17 @@ export const UpdateBookingSchema = BookingFieldsSchema.partial()
     message: 'ต้องระบุข้อมูลที่ต้องการแก้ไขอย่างน้อย 1 เขตข้อมูล',
   });
 
+// 4. Schema สำหรับ Query String (GET /v1/bookings)
+export const listBookingsQuerySchema = z.object({
+  room: BookingRoomEnum.optional(),
+  date: dateYmdSchema.optional(),
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(50).default(10),
+});
+
 export const QueryBookingsSchema = z.strictObject({
-  room: z.string().trim().min(1).max(20).optional(),
-  date: z.iso.date({ error: 'date must be in YYYY-MM-DD format' }).optional(),
+  room: BookingRoomEnum.optional(),
+  date: dateYmdSchema.optional(),
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(50).default(10),
 });
@@ -59,6 +87,7 @@ export const SearchBookingsSchema = z.strictObject({
     .min(1, 'ต้องระบุคำค้น q ใน Query String'),
 });
 
+export const bookingSchema = CreateBookingSchema;
 export type CreateBookingDto = z.infer<typeof CreateBookingSchema>;
 export type UpdateBookingDto = z.infer<typeof UpdateBookingSchema>;
 export type QueryBookingsDto = z.infer<typeof QueryBookingsSchema>;
